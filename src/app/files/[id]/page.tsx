@@ -1,11 +1,12 @@
 import FileViewer from '@/components/FileViewer';
 
 interface FilePageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
-export default function FilePage({ params }: FilePageProps) {
-  return <FileViewer fileId={params.id} />;
+export default async function FilePage({ params }: FilePageProps) {
+  const { id } = await params;
+  return <FileViewer fileId={id} />;
 }

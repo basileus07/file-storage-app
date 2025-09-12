@@ -10,11 +10,7 @@ export const metadata: Metadata = {
   description: "A simplified Dropbox-like file storage and sharing application",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({children,}: Readonly<{children: React.ReactNode;}>) {
   return (
     <html lang="en">
       <body className={inter.className}>
@@ -27,7 +23,6 @@ export default function RootLayout({
                     <div className="text-2xl">📁</div>
                     <h1 className="text-xl font-bold text-gray-900">Typeface Dropbox</h1>
                   </div>
-              
                 </div>
               </div>
             </header>

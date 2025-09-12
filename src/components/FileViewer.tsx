@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { formatFileSize, formatDate, getFileIcon, isTextFile, isImageFile } from '@/lib/client-utils';
+import { formatFileSize, formatDate, isTextFile, isImageFile } from '@/lib/client-utils';
 import Link from 'next/link';
 
 interface FileViewerProps {
@@ -43,10 +43,15 @@ export default function FileViewer({ fileId }: FileViewerProps) {
 
         // If it's a text file, fetch the content
         if (isTextFile(data.file.mimeType)) {
-          const contentResponse = await fetch(`/api/files/${fileId}/download`);
-          if (contentResponse.ok) {
-            const textContent = await contentResponse.text();
-            setContent(textContent);
+          try {
+            const contentResponse = await fetch(`/api/files/${fileId}/download`);
+            if (contentResponse.ok) {
+              const textContent = await contentResponse.text();
+              setContent(textContent);
+            }
+          } catch (error) {
+            console.error('Error fetching file content:', error);
+            setContent('Error loading file content');
           }
         }
       } catch (err) {
@@ -71,7 +76,6 @@ export default function FileViewer({ fileId }: FileViewerProps) {
   if (error || !file) {
     return (
       <div className="text-center py-12">
-        <div className="text-6xl mb-4">❌</div>
         <h3 className="text-lg font-medium text-gray-900 mb-2">Error</h3>
         <p className="text-gray-500 mb-4">{error || 'File not found'}</p>
         <Link
@@ -90,7 +94,7 @@ export default function FileViewer({ fileId }: FileViewerProps) {
       <div className="bg-white rounded-lg border border-gray-200 p-6">
         <div className="flex items-start justify-between">
           <div className="flex items-center space-x-4">
-            <span className="text-4xl">{getFileIcon(file.mimeType)}</span>
+            <span className="text-4xl">📃</span>
             <div>
               <h1 className="text-2xl font-bold text-gray-900">{file.originalName}</h1>
               <p className="text-sm text-gray-500">
@@ -122,9 +126,16 @@ export default function FileViewer({ fileId }: FileViewerProps) {
         {isTextFile(file.mimeType) ? (
           <div className="p-6">
             <h3 className="text-lg font-medium text-gray-900 mb-4">File Content</h3>
-            <pre className="bg-gray-50 rounded-md p-4 overflow-x-auto text-sm text-gray-800 whitespace-pre-wrap">
-              {content}
-            </pre>
+            {content ? (
+              <pre className="bg-gray-50 rounded-md p-4 overflow-x-auto text-sm text-gray-800 whitespace-pre-wrap max-h-96">
+                {content}
+              </pre>
+            ) : (
+              <div className="bg-gray-50 rounded-md p-4 text-center">
+                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-500 mx-auto mb-2"></div>
+                <p className="text-gray-600">Loading content...</p>
+              </div>
+            )}
           </div>
         ) : isImageFile(file.mimeType) ? (
           <div className="p-6">
@@ -134,7 +145,15 @@ export default function FileViewer({ fileId }: FileViewerProps) {
                 src={`/api/files/${file.id}/download`}
                 alt={file.originalName}
                 className="max-w-full max-h-96 object-contain rounded-lg shadow-sm"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                  e.currentTarget.nextElementSibling?.classList.remove('hidden');
+                }}
               />
+              <div className="hidden text-center">
+                <div className="text-6xl mb-4">🖼️</div>
+                <p className="text-gray-500">Image preview not available</p>
+              </div>
             </div>
           </div>
         ) : (

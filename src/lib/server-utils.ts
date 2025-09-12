@@ -1,5 +1,16 @@
+// Server-side utility functions (Node.js only)
+
+import { randomUUID } from 'crypto';
 import path from 'path';
 import fs from 'fs';
+
+export function generateUniqueFilename(originalName: string): string {
+  const extension = path.extname(originalName);
+  const baseName = path.basename(originalName, extension);
+  const timestamp = Date.now();
+  const uuid = randomUUID().slice(0, 8);
+  return `${baseName}_${timestamp}_${uuid}${extension}`;
+}
 
 export function deleteFileFromDisk(filePath: string): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -12,12 +23,3 @@ export function deleteFileFromDisk(filePath: string): Promise<void> {
     });
   });
 }
-
-export function getFileExtension(filename: string): string {
-  return path.extname(filename);
-}
-
-export function getBaseName(filename: string, extension?: string): string {
-  return path.basename(filename, extension);
-}
-

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import dbManager from '@/lib/database';
-import { validateFile, generateUniqueFilename } from '@/lib/client-utils';
+import { validateFile } from '@/lib/client-utils';
+import { generateUniqueFilename } from '@/lib/server-utils';
 import { writeFile } from 'fs/promises';
 import path from 'path';
 
@@ -21,7 +22,7 @@ export async function GET() {
     
     return NextResponse.json({ 
       success: true, 
-      files 
+      files  
     });
   } catch (error) {
     console.error('Error fetching files:', error);

@@ -15,12 +15,12 @@ async function ensureInitialized() {
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     await ensureInitialized();
     
-    const fileId = params.id;
+    const { id: fileId } = await params;
     const file = await dbManager.getFileById(fileId);
     
     if (!file) {
@@ -56,12 +56,12 @@ export async function GET(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     await ensureInitialized();
     
-    const fileId = params.id;
+    const { id: fileId } = await params;
     const file = await dbManager.getFileById(fileId);
     
     if (!file) {

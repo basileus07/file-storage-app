@@ -1,15 +1,19 @@
 'use client';
 
-import React, { useCallback, useState } from 'react';
+import  { useState,DragEvent, ChangeEvent } from 'react';
 import { useFiles } from '@/contexts/FileContext';
 import { validateFile } from '@/lib/client-utils';
+
+
+
+
 
 export default function FileUpload() {
   const { uploadFile, state } = useFiles();
   const [isDragOver, setIsDragOver] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleFileSelect = useCallback(async (file: File) => {
+  const handleFileSelect = async (file: File) => {
     setError(null);
     
     // Validate file
@@ -20,9 +24,9 @@ export default function FileUpload() {
     }
 
     await uploadFile(file);
-  }, [uploadFile]);
+  };
 
-  const handleDrop = useCallback((e: React.DragEvent) => {
+  const handleDrop = (e: DragEvent) => {
     e.preventDefault();
     setIsDragOver(false);
     
@@ -30,24 +34,24 @@ export default function FileUpload() {
     if (files.length > 0) {
       handleFileSelect(files[0]);
     }
-  }, [handleFileSelect]);
+  };  
 
-  const handleDragOver = useCallback((e: React.DragEvent) => {
+  const handleDragOver = (e: DragEvent) => {
     e.preventDefault();
     setIsDragOver(true);
-  }, []);
+  };
 
-  const handleDragLeave = useCallback((e: React.DragEvent) => {
+  const handleDragLeave = (e: DragEvent) => {
     e.preventDefault();
     setIsDragOver(false);
-  }, []);
+  };
 
-  const handleFileInput = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileInput = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       handleFileSelect(file);
     }
-  }, [handleFileSelect]);
+  };
 
   return (
     <div className="w-full">
@@ -71,14 +75,14 @@ export default function FileUpload() {
               {state.uploading ? 'Uploading...' : 'Drop files here or click to upload'}
             </p>
             <p className="text-sm text-gray-500 mt-1">
-              Supported formats: txt, jpg, png, gif, json, csv, pdf (max 1MB)
+              Supported formats: txt, jpg, png, json (max 1MB)
             </p>
           </div>
           
           <input
             type="file"
             onChange={handleFileInput}
-            accept=".txt,.jpg,.jpeg,.png,.gif,.json,.csv,.pdf"
+            accept=".txt,.jpg,.jpeg,.png,.json"
             className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
             disabled={state.uploading}
           />

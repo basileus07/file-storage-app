@@ -1,0 +1,24 @@
+{
+  "name": "Typeface Dropbox",
+  "version": "1.0.0",
+  "description": "A simplified Dropbox-like file storage application",
+  "features": [
+    "File upload with drag & drop",
+    "File preview for text and images",
+    "File download",
+    "File management",
+    "Responsive design"
+  ],
+  "supportedFormats": {
+    "text": [".txt"],
+    "images": [".jpg", ".jpeg", ".png"],
+    "data": [".json"]
+  },
+  "maxFileSize": "1MB",
+  "technologies": {
+    "frontend": "Next.js, React, TypeScript, Tailwind CSS",
+    "backend": "Next.js API Routes",
+    "database": "SQLite",
+    "storage": "Local filesystem"
+  }
+}

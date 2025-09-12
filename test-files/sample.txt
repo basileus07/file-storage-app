@@ -1,0 +1,19 @@
+Hello World!
+
+This is a sample text file to test the Typeface Dropbox application.
+
+Features:
+- File upload and storage
+- Text file preview
+- Image preview
+- File download
+- File management
+
+Supported file types:
+- .txt (text files)
+- .jpg, .jpeg, .png (image files)
+- .json (JSON files)
+
+Maximum file size: 1MB
+
+Enjoy using the application!

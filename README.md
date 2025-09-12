@@ -19,10 +19,8 @@ A simplified Dropbox-like file storage and sharing application built with Next.j
 
 ### ✅ Supported File Types
 - Text files (`.txt`)
-- Images (`.jpg`, `.jpeg`, `.png`, `.gif`)
+- Images (`.jpg`, `.jpeg`, `.png`)
 - JSON files (`.json`)
-- CSV files (`.csv`)
-- PDF files (`.pdf`)
 
 ## Technology Stack
 
@@ -106,7 +104,7 @@ The application automatically creates:
 ### Uploading Files
 1. Drag and drop files onto the upload area
 2. Or click the upload area to select files
-3. Supported formats: txt, jpg, png, gif, json, csv, pdf
+3. Supported formats: txt, jpg, png, json
 4. Maximum file size: 1MB
 
 ### Managing Files

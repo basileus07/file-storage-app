@@ -1,17 +1,14 @@
-import { randomUUID } from 'crypto';
+// Client-side utility functions (safe to use in browser)
 
 export const ALLOWED_FILE_TYPES = [
   'text/plain',
   'image/jpeg',
   'image/png',
-  'image/gif',
-  'application/json',
-  'text/csv',
-  'application/pdf'
+  'application/json'
 ];
 
 export const ALLOWED_EXTENSIONS = [
-  '.txt', '.jpg', '.jpeg', '.png', '.gif', '.json', '.csv', '.pdf'
+  '.txt', '.jpg', '.jpeg', '.png', '.json'
 ];
 
 export const MAX_FILE_SIZE = 1024 * 1024; // 1MB
@@ -34,12 +31,12 @@ export function validateFile(file: File): FileValidationResult {
   if (!ALLOWED_FILE_TYPES.includes(file.type)) {
     return {
       isValid: false,
-      error: 'File type not supported. Allowed types: txt, jpg, png, gif, json, csv, pdf'
+      error: 'File type not supported. Allowed types: txt, jpg, png, json'
     };
   }
 
   // Check file extension
-  const extension = getFileExtension(file.name).toLowerCase();
+  const extension = file.name.toLowerCase().substring(file.name.lastIndexOf('.'));
   if (!ALLOWED_EXTENSIONS.includes(extension)) {
     return {
       isValid: false,
@@ -48,14 +45,6 @@ export function validateFile(file: File): FileValidationResult {
   }
 
   return { isValid: true };
-}
-
-export function generateUniqueFilename(originalName: string): string {
-  const extension = getFileExtension(originalName);
-  const baseName = getBaseName(originalName, extension);
-  const timestamp = Date.now();
-  const uuid = randomUUID().slice(0, 8);
-  return `${baseName}_${timestamp}_${uuid}${extension}`;
 }
 
 export function formatFileSize(bytes: number): string {
@@ -79,21 +68,6 @@ export function formatDate(dateString: string): string {
   });
 }
 
-export function getFileIcon(mimeType: string): string {
-  if (mimeType.startsWith('image/')) {
-    return '🖼️';
-  } else if (mimeType === 'text/plain') {
-    return '📄';
-  } else if (mimeType === 'application/json') {
-    return '📋';
-  } else if (mimeType === 'text/csv') {
-    return '📊';
-  } else if (mimeType === 'application/pdf') {
-    return '📕';
-  } else {
-    return '📁';
-  }
-}
 
 export function isTextFile(mimeType: string): boolean {
   return mimeType.startsWith('text/') || mimeType === 'application/json';
@@ -102,17 +76,3 @@ export function isTextFile(mimeType: string): boolean {
 export function isImageFile(mimeType: string): boolean {
   return mimeType.startsWith('image/');
 }
-
-// Helper functions to replace path module functionality
-function getFileExtension(filename: string): string {
-  const lastDotIndex = filename.lastIndexOf('.');
-  return lastDotIndex !== -1 ? filename.slice(lastDotIndex) : '';
-}
-
-function getBaseName(filename: string, extension: string): string {
-  if (extension && filename.endsWith(extension)) {
-    return filename.slice(0, filename.length - extension.length);
-  }
-  return filename;
-}
-

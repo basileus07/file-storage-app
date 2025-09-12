@@ -72,7 +72,7 @@ class DatabaseManager {
     if (!this.db) throw new Error('Database not initialized');
     
     const result = await this.db.run('DELETE FROM files WHERE id = ?', id);
-    return result.changes > 0;
+    return (result.changes ?? 0) > 0;
   }
 
   async close(): Promise<void> {

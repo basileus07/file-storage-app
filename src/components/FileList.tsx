@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useFiles } from '@/contexts/FileContext';
-import { formatFileSize, formatDate, getFileIcon } from '@/lib/client-utils';
+import { formatFileSize, formatDate } from '@/lib/client-utils';
 import Link from 'next/link';
 
 export default function FileList() {
@@ -20,13 +20,12 @@ export default function FileList() {
   if (state.files.length === 0) {
     return (
       <div className="text-center py-12">
-        <div className="text-6xl mb-4">📁</div>
+        <div className="text-6xl mb-4">📃</div>
         <h3 className="text-lg font-medium text-gray-900 mb-2">No files yet</h3>
         <p className="text-gray-500">Upload your first file to get started</p>
       </div>
     );
   }
-
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
@@ -44,7 +43,7 @@ export default function FileList() {
               className="flex items-center p-4 hover:bg-gray-50 transition-colors"
             >
               <div className="flex-shrink-0 mr-4">
-                <span className="text-2xl">{getFileIcon(file.mimeType)}</span>
+                <span className="text-2xl">📃</span>
               </div>
               
               <div className="flex-1 min-w-0">
